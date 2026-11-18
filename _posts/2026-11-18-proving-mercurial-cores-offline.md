@@ -92,7 +92,7 @@ Before trusting it, I checked it against Go's `crypto/aes` + `crypto/cipher` on 
 
 ### Fault models
 
-At the time I was also chasing a different bug, so I built the emulator to support many kinds of corruption rather than just single bit flips: corruption of an instruction's inputs, its output, or a specific register; and patterns like single-bit flips, whole-word flips, and others. (That generality paid off: the same emulator recently caught a completely different bug too. Hopefully there'll be a post on that here soon.)
+At the time I was also chasing a different bug, so I built the emulator to support many kinds of corruption rather than just single bit flips: corruption of an instruction's inputs, its output, or a specific register; and patterns like single-bit flips, whole-word flips, and others.
 
 ### The search
 
@@ -145,3 +145,5 @@ With Claude, it took a couple of days. Claude extracted the assembly and wrote m
 Silent data corruption is painful to debug because by the time you notice it, the faulty machine is usually gone. But a faulty CPU gets a specific instruction wrong in a specific way, and that leaves a fingerprint in the output. With the exact inputs and a small emulator, you can find that fingerprint without the machine.
 
 So next time you hit a corruption you can't explain, hold on to the inputs and the bad output before writing it off as a cosmic ray. You might be able to prove what actually happened.
+
+This methodology and emulator also helped me catch another mercurial core causing SDC: the different bug I mentioned earlier. More on that in a future post.
